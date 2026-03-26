@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: freelance-lead-bot
+    env: node
+    plan: starter
+    buildCommand: npm ci && npm run prisma:generate && npm run build
+    startCommand: npm run prisma:migrate && npm run start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "10000"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: freelance-lead-db
+          property: connectionString
+      - key: BOT_TOKEN
+        sync: false
+      - key: OWNER_CHAT_ID
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4.1-mini
+      - key: WEBHOOK_SECRET
+        generateValue: true
+      - key: MIN_LEAD_SCORE
+        value: "60"
+
+databases:
+  - name: freelance-lead-db
+    plan: starter

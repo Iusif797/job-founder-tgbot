@@ -1,0 +1,27 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Lead {
+  id               String   @id @default(cuid())
+  sourceChat       String
+  sourceMessageId  String
+  sourcePermalink  String?
+  author           String?
+  text             String
+  score            Int
+  shouldNotify     Boolean  @default(false)
+  reason           String
+  suggestedReply   String
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@unique([sourceChat, sourceMessageId])
+  @@index([score])
+  @@index([createdAt])
+}
